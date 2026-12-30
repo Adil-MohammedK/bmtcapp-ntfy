@@ -2,6 +2,8 @@
 
 Track live BMTC buses in Home Assistant and use your own automations to decide when and how to be notified. Choose a stop, optionally filter by route, view live bus ETAs and locations, and use Home Assistant schedules, presence, scripts, TTS, and notification integrations to customize your commute alerts.
 
+**BMTC Live Tracker is now available in the Home Assistant Marketplace through HACS.**
+
 The project includes a small transit-data service and a Home Assistant custom integration. The service fetches BMTC data; Home Assistant owns the commute rules and notifications. It does not impose a fixed schedule or notification provider.
 
 > **Unofficial service:** This project uses the `bengaluru-transit` TypeScript SDK, an unofficial wrapper around BMTC's undocumented live-trip API. It is not affiliated with or endorsed by BMTC, may stop working if that API changes, and is provided without a reliability guarantee. Use at your own risk.
@@ -10,7 +12,14 @@ The project includes a small transit-data service and a Home Assistant custom in
 
 ### 1. Start the BMTC data service
 
-Home Assistant needs to be able to reach the service. In this repository, start it with Docker:
+Home Assistant needs to be able to reach the backend service. This runs via the Dockerfile in this repository. So either run it on the same host as Home Assistant, or on a separate host that Home Assistant can reach. Clone this repository and build the Docker image:
+
+```bash
+git clone https://github.com/Adil-MohammedK/bmtcapp-ntfy.git
+cd bmtcapp-ntfy
+```
+
+In this repository, start it with Docker:
 
 ```bash
 docker compose up --build -d
@@ -18,7 +27,13 @@ docker compose up --build -d
 
 Use the address that Home Assistant can reach, such as `http://bmtc-live-tracker:3001` when both services share a Docker network, or `http://<server-ip>:3001` on your LAN. Do not use `localhost` unless Home Assistant and the tracker run in the same network namespace.
 
-### 2. Install the custom integration
+### 2. Install the Home Assistant integration
+
+#### Method 1: Install through the Home Assistant Marketplace (HACS)
+
+In Home Assistant, open **HACS → Settings → Marketplace**, search for **BMTC Live Tracker**, open it, and select **Install**. Restart Home Assistant when the download finishes.
+
+#### Method 2: Install by copying the integration files
 
 Copy the contents of `custom_components/bmtc_live_tracker` into Home Assistant's `config/custom_components/bmtc_live_tracker` directory. The folder should contain `manifest.json` directly. Restart Home Assistant after copying the files.
 
